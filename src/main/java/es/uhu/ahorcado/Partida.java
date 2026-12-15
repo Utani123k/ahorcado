@@ -1,37 +1,39 @@
-
 package es.uhu.ahorcado;
- 
+
 import java.util.Arrays;
- 
+
 public class Partida {
- 
+
     public static final int MAX_FALLOS = 6;
- 
+
     private final String palabra;
     private final char[] progreso;
     private int fallos;
- 
+
     public Partida(String palabra) {
         this.palabra = palabra.toUpperCase();
         this.progreso = new char[this.palabra.length()];
         Arrays.fill(progreso, '_');
         this.fallos = 0;
     }
- 
+
     public boolean probarLetra(char letra) {
         letra = Character.toUpperCase(letra);
         boolean acierto = false;
- 
+
         for (int i = 0; i < palabra.length(); i++) {
             if (palabra.charAt(i) == letra) {
                 progreso[i] = letra;
                 acierto = true;
             }
         }
- 
+
+        if (!acierto) {
+            fallos++;
+        }
         return acierto;
     }
- 
+
     public String getProgreso() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < progreso.length; i++) {
@@ -42,11 +44,11 @@ public class Partida {
         }
         return sb.toString();
     }
- 
+
     public int getFallos() {
         return fallos;
     }
- 
+
     public String getPalabra() {
         return palabra;
     }
