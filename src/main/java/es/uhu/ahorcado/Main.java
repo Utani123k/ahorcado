@@ -12,8 +12,10 @@ public class Main {
 			System.out.println("=== JUEGO DEL AHORCADO ===");
 			System.out.println();
 
-			while (partida.getProgreso().contains("_")) {
+			while (partida.getProgreso().contains("_") && partida.getFallos() < Partida.MAX_FALLOS) {
+				System.out.println(Dibujo.paraFallos(partida.getFallos()));
 				System.out.println("Palabra: " + partida.getProgreso());
+				System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
 
 				String entrada = "";
 				while (entrada.isEmpty()) {
@@ -27,15 +29,13 @@ public class Main {
 					}
 				}
 
-				boolean acierto = partida.probarLetra(entrada.charAt(0));
-				if (!acierto) {
-					System.out.println("La letra no está en la palabra.");
-				}
+				partida.probarLetra(entrada.charAt(0));
 				System.out.println();
 			}
 
+			System.out.println(Dibujo.paraFallos(partida.getFallos()));
 			System.out.println("Palabra: " + partida.getProgreso());
-			sc.close();
+			System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
 		}
 	}
 }
