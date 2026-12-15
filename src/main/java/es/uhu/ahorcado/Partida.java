@@ -34,6 +34,19 @@ public class Partida {
         return acierto;
     }
 
+    public boolean haGanado() {
+        for (char c : progreso) {
+            if (c == '_') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
+    }
+
     public String getProgreso() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < progreso.length; i++) {
