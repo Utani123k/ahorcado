@@ -11,4 +11,5 @@ public class Main {
         System.out.println("Palabra: " + partida.getProgreso());
         System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
     }
+
 }
