@@ -29,7 +29,12 @@ public class Main {
                     }
                 }
 
-                partida.probarLetra(entrada.charAt(0));
+                char letra = entrada.charAt(0);
+                if (partida.yaUsada(letra)) {
+                    System.out.println("Ya has probado la letra " + Character.toUpperCase(letra) + ". No cuenta como fallo.");
+                } else {
+                    partida.probarLetra(letra);
+                }
                 System.out.println();
             }
 
