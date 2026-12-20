@@ -26,24 +26,65 @@ public class Main {
             }
             System.out.println();
 
-            String palabra;
             if (opcion.equals("1")) {
-                palabra = new Diccionario().palabraAleatoria();
+                jugarPartida(new Partida(new Diccionario().palabraAleatoria()), sc);
             } else {
-                palabra = leerPalabraOculta(sc);
-                if (palabra == null) {
-                    return;
-                }
+                jugarCompeticion(sc);
             }
-
-            jugarPartida(new Partida(palabra), sc);
         }
     }
 
-    public static String leerPalabraOculta(Scanner sc) {
+    public static void jugarCompeticion(Scanner sc) {
+        String jugador1 = leerNombre(sc, "Nombre del jugador 1: ");
+        if (jugador1 == null) {
+            return;
+        }
+        String jugador2 = leerNombre(sc, "Nombre del jugador 2: ");
+        if (jugador2 == null) {
+            return;
+        }
+        System.out.println();
+
+        Competicion competicion = new Competicion(jugador1, jugador2);
+        while (!competicion.hayGanador()) {
+            System.out.println("--- Partida " + competicion.getNumeroPartida() + " ---");
+            System.out.println(competicion.quienPropone() + " propone y " + competicion.quienAdivina() + " adivina.");
+            System.out.println();
+
+            String palabra = leerPalabraOculta(sc, competicion.quienPropone(), competicion.quienAdivina());
+            if (palabra == null) {
+                return;
+            }
+            boolean haAdivinado = jugarPartida(new Partida(palabra), sc);
+            competicion.registrarResultado(haAdivinado);
+
+            System.out.println();
+            System.out.println("Marcador: " + competicion.getMarcador());
+            System.out.println();
+        }
+
+        System.out.println("¡" + competicion.getGanador() + " gana la competición!");
+    }
+
+    public static String leerNombre(Scanner sc, String mensaje) {
+        String nombre = "";
+        while (nombre.isEmpty()) {
+            System.out.print(mensaje);
+            if (!sc.hasNextLine()) {
+                return null;
+            }
+            nombre = sc.nextLine().trim();
+            if (nombre.isEmpty()) {
+                System.out.println("El nombre no puede estar vacío.");
+            }
+        }
+        return nombre;
+    }
+
+    public static String leerPalabraOculta(Scanner sc, String propone, String adivina) {
         String palabra = "";
         while (!palabra.matches("[A-Za-zÑñ]+")) {
-            System.out.print("Jugador 1, escribe la palabra secreta: ");
+            System.out.print(propone + ", escribe la palabra secreta: ");
             if (!sc.hasNextLine()) {
                 return null;
             }
@@ -55,7 +96,7 @@ public class Main {
         for (int i = 0; i < LINEAS_OCULTAR; i++) {
             System.out.println();
         }
-        System.out.println("Jugador 2, te toca adivinar.");
+        System.out.println(adivina + ", te toca adivinar.");
         System.out.println();
         return palabra;
     }
