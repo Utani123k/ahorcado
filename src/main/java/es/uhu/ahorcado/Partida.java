@@ -1,6 +1,8 @@
 package es.uhu.ahorcado;
 
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Partida {
 
@@ -9,6 +11,7 @@ public class Partida {
     private final String palabra;
     private final char[] progreso;
     private int fallos;
+    private final Set<Character> letrasUsadas = new HashSet<>();
 
     public Partida(String palabra) {
         this.palabra = palabra.toUpperCase();
@@ -17,8 +20,16 @@ public class Partida {
         this.fallos = 0;
     }
 
+    public boolean yaUsada(char letra) {
+        return letrasUsadas.contains(Character.toUpperCase(letra));
+    }
+
     public boolean probarLetra(char letra) {
         letra = Character.toUpperCase(letra);
+        if (letrasUsadas.contains(letra)) {
+            return false;
+        }
+        letrasUsadas.add(letra);
         boolean acierto = false;
 
         for (int i = 0; i < palabra.length(); i++) {
