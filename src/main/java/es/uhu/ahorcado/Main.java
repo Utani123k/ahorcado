@@ -101,6 +101,10 @@ public class Main {
         return palabra;
     }
 
+    public static boolean esLetraValida(String entrada) {
+        return entrada.length() == 1 && Character.isLetter(entrada.charAt(0));
+    }
+
     public static boolean jugarPartida(Partida partida, Scanner sc) {
         while (!partida.haGanado() && !partida.haPerdido()) {
             System.out.println(Dibujo.paraFallos(partida.getFallos()));
@@ -108,7 +112,7 @@ public class Main {
             System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
 
             String entrada = "";
-            while (entrada.isEmpty()) {
+            while (!esLetraValida(entrada)) {
                 System.out.print("Introduce una letra: ");
                 if (!sc.hasNextLine()) {
                     return false;
@@ -116,6 +120,10 @@ public class Main {
                 entrada = sc.nextLine().trim();
                 if (entrada.isEmpty()) {
                     System.out.println("No has escrito nada. Prueba otra vez.");
+                } else if (entrada.length() > 1) {
+                    System.out.println("Escribe solo una letra cada vez.");
+                } else if (!Character.isLetter(entrada.charAt(0))) {
+                    System.out.println("Eso no es una letra. Prueba otra vez.");
                 }
             }
 
